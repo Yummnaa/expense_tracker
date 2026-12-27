@@ -1,5 +1,6 @@
 "expense"
 import json
+from datetime import datetime
 def add_expense(expenses):
    expense = {}
    category = input("Enter expense category: ")
@@ -9,7 +10,14 @@ def add_expense(expenses):
          break
       except ValueError:
          print("please enter a valid number")
-   date = input("Enter expense date (YYYY-MM-DD): ")
+   while True:
+      try:   
+         date = input("Enter expense date (DD-MM-YYYY5): ")
+         datetime.strptime(date,"%d-%m-%Y")
+         break
+      except ValueError:
+         print("please enter a valid date")
+
    expense["category"] = category.lower()
    expense["amount"] = amount
    expense["date"] = date
@@ -37,7 +45,9 @@ def category_total(expenses):
       category =expense["category"]
       amount=expense["amount"]
       totals[category]= totals.get(category,0)+ amount
-   return totals  
+
+   return totals
+    
 
 def load_expenses():
    try :
@@ -82,7 +92,9 @@ def main():
             if not list_of_expenses:
                print("no expenses yet")
             else:
-               print(category_total(list_of_expenses))
+               totals_list=category_total(list_of_expenses)
+               for key,value in totals_list.items():
+                  print(key,"|",value)
          case '5':
             print("exiting...")
             return
