@@ -32,8 +32,6 @@ def display(expenses):
       print(f"{expense['category']}|{expense['amount']}|{expense['date']}")
 
 def category_total(expenses):
-   if not expenses:
-      return "no expense yet"
    totals={}
    for expense in expenses:
       category =expense["category"]
@@ -50,7 +48,6 @@ def load_expenses():
    return expenses
    
 def main():
-   list_of_expenses = []
    list_of_expenses=load_expenses()
    
    while True:
@@ -82,7 +79,10 @@ def main():
          case '3':
             display(list_of_expenses)
          case '4':
-            print(category_total(list_of_expenses))
+            if not list_of_expenses:
+               print("no expenses yet")
+            else:
+               print(category_total(list_of_expenses))
          case '5':
             print("exiting...")
             return
